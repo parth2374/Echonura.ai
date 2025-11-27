@@ -31,9 +31,9 @@ export function TypewriterSearch(): JSX.Element {
     const handler = window.setTimeout(() => {
       setText((prev) => {
         const next = isDeleting
-          // @ts-ignore
+          // @ts-expect-error
           ? fullText.substring(0, prev.length - 1)
-          // @ts-ignore
+          // @ts-expect-error
           : fullText.substring(0, prev.length + 1);
         return next;
       });
@@ -53,7 +53,7 @@ export function TypewriterSearch(): JSX.Element {
     return () => window.clearTimeout(handler);
   }, [text, isDeleting, index]);
 
-  // @ts-ignore
+  // @ts-expect-error
   const ariaText = text || placeholders[index].slice(0, 1);
 
   return (

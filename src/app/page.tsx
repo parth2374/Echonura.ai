@@ -1,8 +1,6 @@
 "use client"
 
 import { File, Loader } from "lucide-react";
-import type { NextApiResponse } from "next";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import ColorScale from "~/components/ColorScale";
 import FeatureMap from "~/components/FeatureMap";

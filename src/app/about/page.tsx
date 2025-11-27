@@ -127,7 +127,7 @@ export default function About() {
               <div className="mt-4 space-y-3">
                 {team.map((m) => (
                   <div key={m.name} className="flex items-start gap-3">
-                    {/* @ts-ignore */}
+                    {/* @ts-expect-error */}
                     <div className="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">{m.name.split(" ")[0][0]}</div>
                     <div>
                       <div className="font-medium">{m.name}</div>

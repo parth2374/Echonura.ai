@@ -1,9 +1,4 @@
 import React, { type JSX } from "react";
-
-// Put the provided image (0de64d98-0791-420c-a240-dff23cfe791d.png) in your project
-// e.g. src/assets/hero.png and adjust the import path below.
-import hero from "./assets/hero.png";
-import { ArrowRightIcon, MoveRight } from "lucide-react";
 import Image from "next/image";
 import { TypewriterSearch } from "./TypewriterSearch";
 import Link from "next/link";
@@ -52,7 +47,7 @@ export default function LandingPage({ vizData }: any): JSX.Element {
       <div className="absolute inset-0 bg-black/30" />
 
       {/* subtle dark overlay to improve text contrast */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-black" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-transparent to-black" />
 
       {/* Page content */}
       <div className="relative flex justify-center z-10 px-6 py-5">
