@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import React, { useRef, useState } from 'react'
 import RevealButton from '~/components/RevealButton'
 import { motion } from "framer-motion";
-import { File, Loader, Play, Cpu } from "lucide-react";
+import { Loader, Play, Cpu, FilesIcon } from "lucide-react";
 import { toast } from 'sonner'
 
 const images = [
@@ -19,7 +19,7 @@ const images = [
 ];
 
 type UploadState = {
-file?: File | null;
+file?: globalThis.File | null;
 name?: string | null;
 loading?: boolean;
 };
@@ -34,7 +34,7 @@ const Model = () => {
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0] ?? null;
     if (!f) return;
-    setUpload({ file: f as any, name: f.name, loading: true });
+    setUpload({ file: f, name: f.name, loading: true });
 
     setTimeout(() => {
       setSpectrogram("/spectrogram-placeholder.png");
@@ -45,6 +45,8 @@ const Model = () => {
   function scrollToViz() {
     vizRef.current?.scrollIntoView({ behavior: "smooth" });
   }
+
+  console.log("Hello World", spectrogram)
 
   const modelFacts = [
     { title: "Input", desc: "Mel-spectrograms or raw waveform (preprocessed into time-frequency representation)." },
@@ -122,7 +124,7 @@ const Model = () => {
   
                 <motion.div className="mt-10 grid grid-cols-2 gap-4 max-w-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
                   {modelFacts.map((m, idx) => (
-                    <div key={m.title} className="rounded-2xl bg-white p-4 shadow-sm border">
+                    <div key={idx} className="rounded-2xl bg-white p-4 shadow-sm border">
                       <h4 className="text-sm font-semibold">{m.title}</h4>
                       <p className="mt-2 text-sm text-stone-600">{m.desc}</p>
                     </div>
@@ -174,7 +176,7 @@ const Model = () => {
                         />
   
                         <div className="inline-flex items-center gap-2 rounded-md bg-stone-900 text-white px-4 py-2 shadow-md hover:scale-[1.02] transition-transform cursor-pointer">
-                          <File className="w-4 h-4" />
+                          <FilesIcon className="w-4 h-4" />
                           <span className="text-sm">Choose file</span>
                         </div>
                       </label>
@@ -184,10 +186,8 @@ const Model = () => {
                           <div className="inline-flex items-center gap-2">
                             <Loader className="w-4 h-4 animate-spin" /> Analyzing
                           </div>
-                        ) : upload.name ? (
-                          upload.name
                         ) : (
-                          "No file"
+                          upload.name ?? null
                         )}
                       </div>
                     </div>

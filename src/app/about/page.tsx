@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Mail, Users, MapPin, Layers } from "lucide-react";
+import { Github, Mail, MapPin, Layers } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import RevealButton from "~/components/RevealButton";
@@ -125,17 +125,19 @@ export default function About() {
             <div className="rounded-2xl bg-white p-6 shadow border">
               <h3 className="font-semibold">Team</h3>
               <div className="mt-4 space-y-3">
-                {team.map((m) => (
-                  <div key={m.name} className="flex items-start gap-3">
-                    {/* @ts-expect-error -- Error for name.split */}
-                    <div className="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">{m.name.split(" ")[0][0]}</div>
-                    <div>
-                      <div className="font-medium">{m.name}</div>
-                      <div className="text-sm text-stone-500">{m.role}</div>
-                      <div className="text-xs text-stone-400 mt-1">{m.bio}</div>
+                {team.map((m) => {
+                  const initial = ((m.name.split(" ")[0] ?? m.name)[0] ?? "?").toUpperCase();
+                  return (
+                    <div key={m.name} className="flex items-start gap-3">
+                      <div className="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">{initial}</div>
+                      <div>
+                        <div className="font-medium">{m.name}</div>
+                        <div className="text-sm text-stone-500">{m.role}</div>
+                        <div className="text-xs text-stone-400 mt-1">{m.bio}</div>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
 

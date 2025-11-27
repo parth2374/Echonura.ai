@@ -5,8 +5,33 @@ import Link from "next/link";
 import RevealButton from "./RevealButton";
 import { useRouter } from "next/navigation";
 
+interface Prediction {
+  class: string;
+  confidence: number;
+}
+
+interface LayerData {
+  shape: number[];
+  values: number[][];
+}
+
+type VisualizationData = Record<string, LayerData>;
+
+interface WaveformData {
+  values: number[];
+  sample_rate: number;
+  duration: number;
+}
+
+interface ApiResponse {
+  predictions: Prediction[];
+  visualization: VisualizationData;
+  input_spectrogram: LayerData;
+  waveform: WaveformData;
+}
+
 interface LandingPageProps {
-  vizData?: Record<string, any> | null;
+  vizData?: ApiResponse | null;
 }
 
 export default function LandingPage({ vizData }: LandingPageProps): JSX.Element {
