@@ -5,7 +5,11 @@ import Link from "next/link";
 import RevealButton from "./RevealButton";
 import { useRouter } from "next/navigation";
 
-export default function LandingPage({ vizData }: any): JSX.Element {
+interface LandingPageProps {
+  vizData?: Record<string, any> | null;
+}
+
+export default function LandingPage({ vizData }: LandingPageProps): JSX.Element {
 
   const router = useRouter()
 

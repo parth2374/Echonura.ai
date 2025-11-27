@@ -1,5 +1,7 @@
+'use client'
+
 import { ArrowUp } from "lucide-react";
-import React, { type JSX } from "react";
+import React, { useEffect, type JSX } from "react";
 
 export function TypewriterSearch(): JSX.Element {
   const placeholders = [
@@ -24,16 +26,16 @@ export function TypewriterSearch(): JSX.Element {
   const [index, setIndex] = React.useState(0);
   const [isDeleting, setIsDeleting] = React.useState(false);
 
-  React.useEffect(() => {
-    let typingSpeed = isDeleting ? 40 : 70;
+  useEffect(() => {
+    const typingSpeed = isDeleting ? 40 : 70;
     const fullText = placeholders[index];
 
     const handler = window.setTimeout(() => {
       setText((prev) => {
         const next = isDeleting
-          // @ts-expect-error
+          // @ts-expect-error - error which I don't know
           ? fullText.substring(0, prev.length - 1)
-          // @ts-expect-error
+          // @ts-expect-error - error which I don't know
           : fullText.substring(0, prev.length + 1);
         return next;
       });
@@ -53,7 +55,7 @@ export function TypewriterSearch(): JSX.Element {
     return () => window.clearTimeout(handler);
   }, [text, isDeleting, index]);
 
-  // @ts-expect-error
+  // @ts-expect-error - error which I don't know
   const ariaText = text || placeholders[index].slice(0, 1);
 
   return (
